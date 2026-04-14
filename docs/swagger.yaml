@@ -1,0 +1,36 @@
+basePath: /
+host: localhost:8080
+info:
+  contact: {}
+  description: Сервис для работы с шаблонами.
+  title: Template Service API
+  version: "1.0"
+paths:
+  /ping:
+    get:
+      consumes:
+      - application/json
+      description: Ping
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            type: "null"
+        "401":
+          description: Unauthorized
+          schema:
+            type: "null"
+        "500":
+          description: Internal Server Error
+          schema:
+            type: "null"
+        "503":
+          description: Service Unavailable
+          schema:
+            type: "null"
+      summary: Ping
+      tags:
+      - service
+swagger: "2.0"

@@ -1,0 +1,35 @@
+version: "3"
+
+vars:
+  BIN_DIR: "{{.ROOT_DIR}}/bin"
+  GOFUMPT: "{{.BIN_DIR}}/gofumpt"
+  SWAG: "{{.BIN_DIR}}/swag"
+  APP: "{{.BIN_DIR}}/app"
+
+tasks:
+  install-formatter:
+    desc: "Install lastest gofmpt in /bin dir"
+    cmd: GOBIN={{.BIN_DIR}} go install mvdan.cc/gofumpt@latest
+
+  fmt:
+    desc: "Fomating all *.go files"
+    deps: [install-formatter]
+    cmd: "{{.GOFUMPT}} -l -w ."
+
+  install-swagger:
+    desc: "Install lastest swaggo in /bin dir"
+    cmd: GOBIN={{.BIN_DIR}} go install github.com/swaggo/swag/cmd/swag@latest
+
+  swag:
+    desc: "Generate swagger docs"
+    deps: [install-swagger]
+    cmd: "{{.SWAG}} init -g ./cmd/app/main.go "
+
+  build:
+    desc: "Build project in bin dir"
+    cmd: GOBIN={{.BIN_DIR}} go build -o {{.APP}} ./cmd/app/main.go
+
+  run:
+    desc: "Build and run project"
+    deps: [swag, build]
+    cmd: "{{.APP}}"
